@@ -3,5 +3,5 @@ CREATE TABLE IF NOT EXISTS conversations (
     role ENUM('user', 'assistant') NOT null,
     content TEXT NOT NULL,
     token_count INT UNSIGNED NOT NULL DEFAULT 0,
-    craeted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

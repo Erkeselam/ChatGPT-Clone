@@ -33,7 +33,7 @@ export const getRecentConversationRows = async (limit = 5) =>{
     const safeLimit = Number.isNaN(normalizedLimit) || normalizedLimit <= 0 ? 20 : normalizedLimit;
 
     const [rows] = await db.execute(
-        `SELECT id, role, content, craeted_at FROM conversations ORDER BY id DESC LIMIT ${safeLimit}`,
+        `SELECT id, role, content, created_at FROM conversations ORDER BY id DESC LIMIT ${safeLimit}`,
     );
     return rows.reverse();
 }
@@ -174,7 +174,7 @@ Your identity and purpose are strictly limited to being a professional programmi
 
 const getMessageById = async messageID => {
     const [rows] = await db.execute(
-        'SELECT id, role, content, token_count, craeted_at FROM conversations WHERE id = ? LIMIT 1', [messageID],
+        'SELECT id, role, content, token_count, created_at FROM conversations WHERE id = ? LIMIT 1', [messageID],
     );
 
     if (!rows[0]) return null;
@@ -183,7 +183,7 @@ const getMessageById = async messageID => {
         role: rows[0].role,
         content: rows[0].content,
         tokenCount: Number(rows[0].token_count || 0),
-        createdAT: rows[0].craeted_at,
+        createdAT: rows[0].created_at,
     };
 }
 
