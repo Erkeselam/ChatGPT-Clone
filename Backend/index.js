@@ -9,7 +9,10 @@ const app = express();
 // HTTP endpoints and handle frontend requests.
 // use it to register middleware, routes, and server configurations.
 
-const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
+const allowedOrigins = (
+    process.env.FRONTEND_URL ||
+    'http://localhost:5173,https://chatgpt-clone-frontend-a958.onrender.com'
+)
     .split(',')
     .map(origin => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
