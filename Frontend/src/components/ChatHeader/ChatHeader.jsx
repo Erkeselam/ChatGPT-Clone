@@ -9,7 +9,7 @@ const ChatHeader = () => {
         <ChevronDown size={16} />
       </div>
       <div className={styles.right}>
-        <div className={styles.avatar}>ZB</div>
+        <div className={styles.avatar}>ER</div>
       </div>
     </header>
   );
